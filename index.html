@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Real-time weather dashboard using JavaScript and REST APIs">
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <main class="dashboard">
+
+        <header class="header">
+            <h1>☁ Weather Dashboard</h1>
+            <p>Explore weather around the world</p>
+        </header>
+
+        <form id="searchForm" class="search-box">
+            <input
+                type="text"
+                id="cityInput"
+                placeholder="Enter city name..."
+                aria-label="Enter city name"
+                required
+            >
+            <button type="submit">Search</button>
+        </form>
+
+        <p id="message" role="status" aria-live="polite">
+            Search for a city to see its weather.
+        </p>
+
+        <section id="weatherResult" class="weather-result" hidden>
+
+            <div class="main-weather">
+                <h2 id="cityName">City</h2>
+                <p id="weatherDescription">Weather condition</p>
+                <div class="temperature">
+                    <span id="temperature">--</span>°C
+                </div>
+                <p id="feelsLike">Feels like: --°C</p>
+            </div>
+
+            <div class="weather-details">
+
+                <div class="detail-card">
+                    <span>💧</span>
+                    <h3>Humidity</h3>
+                    <p id="humidity">--%</p>
+                </div>
+
+                <div class="detail-card">
+                    <span>💨</span>
+                    <h3>Wind Speed</h3>
+                    <p id="windSpeed">-- km/h</p>
+                </div>
+
+                <div class="detail-card">
+                    <span>🌧️</span>
+                    <h3>Precipitation</h3>
+                    <p id="precipitation">-- mm</p>
+                </div>
+
+                <div class="detail-card">
+                    <span>🌡️</span>
+                    <h3>Maximum Today</h3>
+                    <p id="maxTemp">--°C</p>
+                </div>
+
+            </div>
+
+            <section class="forecast-section">
+                <h2>5-Day Forecast</h2>
+                <div id="forecast" class="forecast-grid"></div>
+            </section>
+
+        </section>
+
+        <footer>
+            <p>Powered by Open-Meteo API</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>
